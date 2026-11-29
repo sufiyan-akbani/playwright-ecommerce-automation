@@ -1,0 +1,8 @@
+node_modules/
+reports/html/
+reports/test-results/
+reports/junit/
+reports/json/
+playwright/.cache/
+.env
+.DS_Store

@@ -1,0 +1,6 @@
+[
+  { "term": "top", "minResults": 3 },
+  { "term": "dress", "minResults": 2 },
+  { "term": "jeans", "minResults": 2 },
+  { "term": "tshirt", "minResults": 1 }
+]

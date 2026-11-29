@@ -1,0 +1,5 @@
+[
+  { "scenario": "unregistered email", "email": "no.such.user.automation@example.com", "password": "Wrong@123", "expectedError": "Your email or password is incorrect!" },
+  { "scenario": "special characters in password", "email": "no.such.user.automation@example.com", "password": "' OR 1=1 --", "expectedError": "Your email or password is incorrect!" },
+  { "scenario": "very long password", "email": "no.such.user.automation@example.com", "password": "Aa1!Aa1!Aa1!Aa1!Aa1!Aa1!Aa1!Aa1!Aa1!Aa1!", "expectedError": "Your email or password is incorrect!" }
+]
