@@ -27,7 +27,7 @@ type PageFixtures = {
 type DataFixtures = {
   /** A new registered user */
   testUser: UserData;
-  /** A logged user details */
+  /** A logged in user details */
   loggedInUser: UserData;
 };
 
@@ -48,9 +48,9 @@ export const test = base.extend<PageFixtures & DataFixtures>({
 
   testUser: async ({ request }, use) => {
     const user = generateUser();
-    await createUserViaApi(request, user); // setup
+    await createUserViaApi(request, user);
     await use(user);
-    await deleteUserViaApi(request, user.email, user.password); // teardown (always runs)
+    await deleteUserViaApi(request, user.email, user.password);
   },
 
   loggedInUser: async ({ testUser, loginPage }, use) => {
