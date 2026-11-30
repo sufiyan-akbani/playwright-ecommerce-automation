@@ -1,4 +1,4 @@
-import { test, expect } from '@fixtures';
+import { test, expect } from '../fixtures';
 import { faker } from '@faker-js/faker';
 import { ContactData } from '../utils/types';
 import validationCases from '../testdata/contactValidation.json';
