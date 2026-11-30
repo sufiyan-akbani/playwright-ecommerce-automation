@@ -27,7 +27,7 @@ test.describe('Authentication', () => {
           await homePage.deleteAccount();
         });
       } finally {
-        await deleteUserViaApi(request, user.email, user.password); // safety net if a step failed mid-way
+        await deleteUserViaApi(request, user.email, user.password);
       }
     });
 

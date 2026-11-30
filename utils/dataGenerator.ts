@@ -6,6 +6,8 @@ import { UserData } from './types';
  * Static/shared accounts are a classic source of flaky tests.
  */
 export function generateUser(overrides: Partial<UserData> = {}): UserData {
+  console.log("faker.person.firstName()",faker.person.firstName())
+  console.log("faker.person.lastName()",faker.person.lastName())
   const firstName = faker.person.firstName().replace(/[^a-zA-Z]/g, '');
   const lastName = faker.person.lastName().replace(/[^a-zA-Z]/g, '');
   const unique = `${Date.now()}${faker.string.alphanumeric(5).toLowerCase()}`;

@@ -6,14 +6,12 @@ export class SignupPage extends BasePage {
   async fillAccountInformation(user: UserData): Promise<void> {
     const p = this.page;
     await expect(p.getByText('Enter Account Information')).toBeVisible();
-
     await p.locator(user.title === 'Mr' ? '#id_gender1' : '#id_gender2').check();
     await p.getByTestId('password').fill(user.password);
     await p.getByTestId('days').selectOption(user.birthDay);
     await p.getByTestId('months').selectOption(user.birthMonth);
     await p.getByTestId('years').selectOption(user.birthYear);
     await p.locator('#newsletter').check();
-
     await p.getByTestId('first_name').fill(user.firstName);
     await p.getByTestId('last_name').fill(user.lastName);
     await p.getByTestId('company').fill(user.company);
@@ -24,7 +22,6 @@ export class SignupPage extends BasePage {
     await p.getByTestId('city').fill(user.city);
     await p.getByTestId('zipcode').fill(user.zipcode);
     await p.getByTestId('mobile_number').fill(user.mobile);
-
     await p.getByTestId('create-account').click();
   }
 

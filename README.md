@@ -23,12 +23,11 @@ docs/        Architecture presentation + AI usage notes
 
 ## 3. Setup
 ```bash
-# prerequisites: Node.js 18+ (20 recommended), Git
-git clone https://github.com/<your-username>/playwright-ts-ecommerce-automation-framework.git
-cd playwright-ts-ecommerce-automation-framework
+git clone https://github.com/sufiyan-akbani/playwright-ecommerce-automation.git
+cd playwright-ecommerce-automation
 npm install
 npx playwright install --with-deps      # downloads Chromium, Firefox, WebKit
-npm run typecheck                       # optional sanity check
+npm run test:ui
 ```
 
 ## 4. Running tests
