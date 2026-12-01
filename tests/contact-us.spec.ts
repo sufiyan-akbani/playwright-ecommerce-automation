@@ -12,11 +12,13 @@ const validData = (): ContactData => ({
 
 test.describe("Contact Us form", () => {
   test("TC07 - Submit the form with valid data and an attachment @smoke @regression", async ({
-    homePage,
+    page,
     contactUsPage,
   }) => {
-    await homePage.open();
-    await homePage.openContactUsFromHeader();
+    page.on("dialog", async (d) => {
+      await d.accept();
+    });
+    await contactUsPage.open();
     await contactUsPage.fill(validData(), true);
     await contactUsPage.submit();
     await contactUsPage.expectSuccess();

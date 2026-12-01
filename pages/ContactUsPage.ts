@@ -24,7 +24,6 @@ export class ContactUsPage extends BasePage {
     }
   }
   async submit(): Promise<void> {
-    this.page.once("dialog", (dialog) => dialog.accept());
     await this.page.getByTestId("submit-button").click();
   }
   async submitExpectingValidationError(): Promise<void> {
