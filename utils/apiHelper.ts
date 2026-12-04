@@ -1,6 +1,6 @@
-import { APIRequestContext } from '@playwright/test';
-import { UserData } from './types';
-import { logger } from './logger';
+import { APIRequestContext } from "@playwright/test";
+import { UserData } from "./types";
+import { logger } from "./logger";
 
 /**
  * The AUT ships a public REST API. We use it for test SET-UP / TEAR-DOWN so UI tests
@@ -8,11 +8,17 @@ import { logger } from './logger';
  * NOTE: the API returns JSON *as text/html*, so we parse the text body ourselves.
  */
 async function parse(res: { text(): Promise<string> }) {
-  return JSON.parse(await res.text()) as { responseCode: number; message: string };
+  return JSON.parse(await res.text()) as {
+    responseCode: number;
+    message: string;
+  };
 }
 
-export async function createUserViaApi(request: APIRequestContext, user: UserData): Promise<void> {
-  const res = await request.post('/api/createAccount', {
+export async function createUserViaApi(
+  request: APIRequestContext,
+  user: UserData,
+): Promise<void> {
+  const res = await request.post("/api/createAccount", {
     form: {
       name: user.name,
       email: user.email,
@@ -35,7 +41,9 @@ export async function createUserViaApi(request: APIRequestContext, user: UserDat
   });
   const body = await parse(res);
   if (body.responseCode !== 201) {
-    throw new Error(`createAccount failed: ${body.responseCode} ${body.message}`);
+    throw new Error(
+      `createAccount failed: ${body.responseCode} ${body.message}`,
+    );
   }
   logger.info(`API: created user ${user.email}`);
 }
@@ -47,7 +55,9 @@ export async function deleteUserViaApi(
   password: string,
 ): Promise<void> {
   try {
-    const res = await request.delete('/api/deleteAccount', { form: { email, password } });
+    const res = await request.delete("/api/deleteAccount", {
+      form: { email, password },
+    });
     const body = await parse(res);
     logger.info(`API: delete ${email} -> ${body.responseCode} ${body.message}`);
   } catch (err) {

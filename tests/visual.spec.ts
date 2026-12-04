@@ -1,6 +1,5 @@
 import { test, expect } from "@fixtures";
 
-// Visual baselines are rendered per-browser/per-OS, so we pin them to Chromium.
 test.describe("Visual regression @visual", () => {
   test.skip(
     ({ browserName }) => browserName !== "chromium",

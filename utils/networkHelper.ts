@@ -1,6 +1,5 @@
 import { BrowserContext } from '@playwright/test';
 
-/** Third-party ad / analytics hosts. They inject overlays (e.g. Google vignette) and cause flaky clicks. */
 const BLOCKED_HOSTS = [
   'googlesyndication.com',
   'doubleclick.net',

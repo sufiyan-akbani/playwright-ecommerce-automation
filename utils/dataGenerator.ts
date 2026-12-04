@@ -1,10 +1,6 @@
 import { faker } from '@faker-js/faker';
 import { UserData } from './types';
 
-/**
- * Generates a unique user for every call so tests are independent and can run in parallel.
- * Static/shared accounts are a classic source of flaky tests.
- */
 export function generateUser(overrides: Partial<UserData> = {}): UserData {
   console.log("faker.person.firstName()",faker.person.firstName())
   console.log("faker.person.lastName()",faker.person.lastName())

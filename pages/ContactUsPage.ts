@@ -35,7 +35,7 @@ export class ContactUsPage extends BasePage {
     );
   }
   async expectNoSuccess(): Promise<void> {
-    await expect(this.page.locator(".status.alert-success")).toHaveCount(0);
+    await expect(this.page.locator(".status.alert-success")).toBeHidden();
   }
   async isFieldValid(field: ContactField): Promise<boolean> {
     return this.page

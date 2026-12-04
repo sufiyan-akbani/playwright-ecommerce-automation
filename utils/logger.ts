@@ -1,4 +1,3 @@
-/** Tiny logger so framework logs are consistent and easy to grep in CI output. */
 const stamp = () => new Date().toISOString();
 
 export const logger = {

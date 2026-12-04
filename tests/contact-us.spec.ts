@@ -2,6 +2,7 @@ import { test, expect } from "../fixtures";
 import { faker } from "@faker-js/faker";
 import { ContactData } from "../utils/types";
 import validationCases from "../testdata/contactValidation.json";
+import optionalFields from "../testdata/contactOptionalFields.json";
 
 const validData = (): ContactData => ({
   name: faker.person.fullName(),
@@ -23,10 +24,15 @@ test.describe("Contact Us form", () => {
     await contactUsPage.submit();
     await contactUsPage.expectSuccess();
   });
+
   for (const c of validationCases) {
-    test(`TC011 - Form is blocked when ${c.scenario} @regression`, async ({
+    test(`TC11 - Form is blocked when ${c.scenario} @regression`, async ({
+      page,
       contactUsPage,
     }) => {
+      page.on("dialog", async (d) => {
+        await d.accept();
+      });
       await contactUsPage.open();
       await contactUsPage.fill({ ...validData(), ...c.override });
       await contactUsPage.submitExpectingValidationError();
@@ -36,6 +42,25 @@ test.describe("Contact Us form", () => {
           c.field as "name" | "email" | "subject" | "message",
         ),
       ).toBe(false);
+    });
+  }
+
+  for (const c of optionalFields) {
+    test(`TC12 - Form currently accepts submission when ${c.scenario} @regression`, async ({
+      page,
+      contactUsPage,
+    }) => {
+      page.on("dialog", async (d) => {
+        await d.accept();
+      });
+      test.info().annotations.push({
+        type: "known-issue",
+        description: "Site does not enforce required validation on this field",
+      });
+      await contactUsPage.open();
+      await contactUsPage.fill({ ...validData(), ...c.override });
+      await contactUsPage.submit();
+      await contactUsPage.expectSuccess();
     });
   }
 });

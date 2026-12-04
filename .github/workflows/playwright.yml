@@ -33,4 +33,6 @@ jobs:
         with:
           name: report-${{ matrix.browser }}
           path: reports/
+          name: visual-snapshots
+          path: tests/**/*-snapshots/
           retention-days: 30

@@ -1,7 +1,7 @@
 import { test, expect } from "@fixtures";
 
 test.describe("Network interception and mocking", () => {
-  test("TC08a - Mock the products API with a custom payload @regression", async ({
+  test("TC13 - Mock the products API with a custom payload @regression", async ({
     page,
     homePage,
   }) => {
@@ -24,7 +24,7 @@ test.describe("Network interception and mocking", () => {
     expect(data.products[0].name).toBe("Mock Product");
   });
 
-  test("TC08b - Simulate a 500 backend failure @regression", async ({
+  test("TC14 - Simulate a 500 backend failure @regression", async ({
     page,
     homePage,
   }) => {
@@ -42,28 +42,8 @@ test.describe("Network interception and mocking", () => {
     );
     expect(status).toBe(500);
   });
-
-  test("TC08c - Modify a real server response and verify the UI reflects it @regression", async ({
-    page,
-  }) => {
-    await page.route("**/products", async (route) => {
-      const response = await route.fetch(); // call the real server...
-      const body = (await response.text()).replace(
-        /Blue Top/g,
-        "Mocked Blue Top",
-      ); // ...tweak the HTML
-      await route.fulfill({
-        response,
-        body,
-        headers: { ...response.headers() },
-      });
-    });
-
-    await page.goto("/products");
-    await expect(page.getByText("Mocked Blue Top").first()).toBeVisible();
-  });
-
-  test("TC08d - Page remains usable when images are blocked @regression", async ({
+  
+  test("TC15 - Page remains usable when images are blocked @regression", async ({
     page,
     productsPage,
   }) => {

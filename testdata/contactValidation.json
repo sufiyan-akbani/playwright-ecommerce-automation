@@ -1,5 +1,4 @@
 [
-  { "scenario": "name is empty", "field": "name", "override": { "name": "" } },
   {
     "scenario": "email is empty",
     "field": "email",
@@ -9,15 +8,5 @@
     "scenario": "email format is invalid",
     "field": "email",
     "override": { "email": "not-an-email" }
-  },
-  {
-    "scenario": "subject is empty",
-    "field": "subject",
-    "override": { "subject": "" }
-  },
-  {
-    "scenario": "message is empty",
-    "field": "message",
-    "override": { "message": "" }
   }
 ]

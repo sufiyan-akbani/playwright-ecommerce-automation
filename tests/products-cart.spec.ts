@@ -2,7 +2,6 @@ import { test, expect } from "@fixtures";
 import searchTerms from "../testdata/searchTerms.json";
 
 test.describe("Product search and cart", () => {
-  // TC04 - data driven search
   for (const { term, minResults } of searchTerms) {
     test(`TC05 - Search returns relevant products for "${term}" @smoke @regression`, async ({
       productsPage,
