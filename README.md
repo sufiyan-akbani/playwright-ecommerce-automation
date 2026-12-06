@@ -26,7 +26,7 @@ The framework is organized into clean, separate layers so it is easy to read, up
 
 ---
 
-## 🧪 What Gets Tested (`tests/`)
+## What Gets Tested (`tests/`)
 
 - **`auth.spec.ts`:** New user signup, login, and error messages for wrong passwords or emails.
 - **`products-cart.spec.ts`:** Searching for items, viewing products, and adding or removing items from the cart.
@@ -38,7 +38,7 @@ The framework is organized into clean, separate layers so it is easy to read, up
 
 ---
 
-## 📂 Folder Layout
+## Folder Layout
 
 ````text
 playwright-ecommerce-automation-main/
@@ -53,17 +53,18 @@ playwright-ecommerce-automation-main/
 ├── playwright.config.ts               # Playwright settings (browsers, retries, reporters)
 ├── tsconfig.json                      # TypeScript settings
 └── package.json                       # Dependencies & scripts
+````
 
-## 3. Setup
+## Setup
 ```bash
 git clone https://github.com/sufiyan-akbani/playwright-ecommerce-automation.git
 cd playwright-ecommerce-automation
 npm install
 npx playwright install --with-deps      # downloads Chromium, Firefox, WebKit
 npm run test:ui
-````
+```
 
-## 4. Running tests
+## Running tests
 
 | Goal                                 | Command                                                  |
 | ------------------------------------ | -------------------------------------------------------- |
@@ -78,6 +79,6 @@ npm run test:ui
 | Headed / UI mode / Debug             | `npm run test:headed` / `test:ui` / `test:debug`         |
 | Open HTML report                     | `npm run report`                                         |
 
-## 9. CI/CD
+## CI/CD
 
 `.github/workflows/playwright.yml` runs the browser matrix on push/PR, retries twice, and uploads the `reports/` folder as an artifact.
