@@ -2,7 +2,7 @@ export interface UserData {
   name: string;
   email: string;
   password: string;
-  title: 'Mr' | 'Mrs';
+  title: "Mr" | "Mrs";
   birthDay: string;
   birthMonth: string;
   birthYear: string;

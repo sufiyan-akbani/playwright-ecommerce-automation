@@ -2,11 +2,6 @@ import { APIRequestContext } from "@playwright/test";
 import { UserData } from "./types";
 import { logger } from "./logger";
 
-/**
- * The AUT ships a public REST API. We use it for test SET-UP / TEAR-DOWN so UI tests
- * only exercise the feature under test (faster + far less flaky than clicking through signup).
- * NOTE: the API returns JSON *as text/html*, so we parse the text body ourselves.
- */
 async function parse(res: { text(): Promise<string> }) {
   return JSON.parse(await res.text()) as {
     responseCode: number;
@@ -48,7 +43,6 @@ export async function createUserViaApi(
   logger.info(`API: created user ${user.email}`);
 }
 
-/** Never throws - cleanup must not hide the real test failure. */
 export async function deleteUserViaApi(
   request: APIRequestContext,
   email: string,

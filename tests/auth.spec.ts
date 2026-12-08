@@ -46,7 +46,6 @@ test.describe("Authentication", () => {
     await loginPage.expectLoggedOut();
   });
 
-  // TC03 - data driven: one test definition, one generated test per row in testdata/invalidLogins.json
   for (const data of invalidLogins) {
     test(`TC03 - Login rejected: ${data.scenario} @regression`, async ({
       page,
