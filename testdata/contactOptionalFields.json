@@ -1,5 +1,13 @@
 [
-  { "scenario": "name is empty",  "field": "name", "override": { "name": "" } },
-  { "scenario": "subject is empty", "field": "subject", "override": { "subject": "" } },
-  { "scenario": "message is empty", "field": "message", "override": { "message": "" } }
+  { "scenario": "name is empty", "field": "name", "override": { "name": "" } },
+  {
+    "scenario": "subject is empty",
+    "field": "subject",
+    "override": { "subject": "" }
+  },
+  {
+    "scenario": "message is empty",
+    "field": "message",
+    "override": { "message": "" }
+  }
 ]

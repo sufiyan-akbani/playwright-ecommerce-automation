@@ -63,7 +63,7 @@ test.describe("Authentication", () => {
     loginPage,
   }) => {
     await loginPage.open();
-    await loginPage.login(testUser.email, "definitely-wrong");
+    await loginPage.login(testUser.email, "wrong-password");
     await loginPage.expectLoginError("Your email or password is incorrect!");
   });
 });

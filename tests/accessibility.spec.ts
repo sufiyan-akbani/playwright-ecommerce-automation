@@ -12,7 +12,6 @@ test.describe("Accessibility @a11y", () => {
 
       const violations = await scanAccessibility(page, testInfo, name);
       const blocking = blockingViolations(violations);
-      console.log(`Blocking a11y violations on ${path}:`, blocking);
       expect(blocking, `Blocking a11y violations on ${path}`).toEqual([]);
     });
   }
