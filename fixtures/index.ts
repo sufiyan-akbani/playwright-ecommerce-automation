@@ -25,7 +25,7 @@ type PageFixtures = {
 };
 
 type DataFixtures = {
-  /** A new registered user */
+  /** A new registered user details */
   testUser: UserData;
   /** A logged in user details */
   loggedInUser: UserData;

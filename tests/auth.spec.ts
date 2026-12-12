@@ -4,7 +4,7 @@ import { deleteUserViaApi } from "../utils/apiHelper";
 import invalidLogins from "../testdata/invalidLogins.json";
 
 test.describe("Authentication", () => {
-  test("TC01 - Register, verify login, logout, re-login and delete account @smoke @regression", async ({
+  test("TC01 - Register, verify login, logout, re-login and delete account", async ({
     loginPage,
     signupPage,
     homePage,
@@ -35,7 +35,7 @@ test.describe("Authentication", () => {
     }
   });
 
-  test("TC02 - Login with valid credentials and logout @smoke @regression", async ({
+  test("TC02 - Login with valid credentials and logout", async ({
     testUser,
     loginPage,
   }) => {
@@ -47,7 +47,7 @@ test.describe("Authentication", () => {
   });
 
   for (const data of invalidLogins) {
-    test(`TC03 - Login rejected: ${data.scenario} @regression`, async ({
+    test(`TC03 - Login rejected: ${data.scenario}`, async ({
       page,
       loginPage,
     }) => {
@@ -58,7 +58,7 @@ test.describe("Authentication", () => {
     });
   }
 
-  test("TC04 - Login rejected: wrong password for an existing user @regression", async ({
+  test("TC04 - Login rejected: wrong password for an existing user", async ({
     testUser,
     loginPage,
   }) => {

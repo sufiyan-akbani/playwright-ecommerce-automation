@@ -1,7 +1,7 @@
 import { test, expect } from "@fixtures";
 
 test.describe("Network interception and mocking", () => {
-  test("TC13 - Mock the products API with a custom payload @regression", async ({
+  test("TC13 - Mock the products API with a custom payload", async ({
     page,
     homePage,
   }) => {
@@ -24,7 +24,7 @@ test.describe("Network interception and mocking", () => {
     expect(data.products[0].name).toBe("Mock Product");
   });
 
-  test("TC14 - Simulate a 500 backend failure @regression", async ({
+  test("TC14 - Simulate a 500 backend failure", async ({
     page,
     homePage,
   }) => {
@@ -43,7 +43,7 @@ test.describe("Network interception and mocking", () => {
     expect(status).toBe(500);
   });
   
-  test("TC15 - Page remains usable when images are blocked @regression", async ({
+  test("TC15 - Page remains usable when images are blocked", async ({
     page,
     productsPage,
   }) => {

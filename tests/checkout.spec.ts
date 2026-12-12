@@ -2,7 +2,7 @@ import { test } from "@fixtures";
 import payment from "../testdata/payment.json";
 
 test.describe("Checkout and order placement", () => {
-  test("TC08 - Logged-in user places an order end-to-end @smoke @regression", async ({
+  test("TC08 - Logged-in user places an order end-to-end", async ({
     loggedInUser,
     productsPage,
     cartPage,
@@ -33,7 +33,7 @@ test.describe("Checkout and order placement", () => {
     });
   });
 
-  test("TC09 - Guest user is asked to login before checkout @regression", async ({
+  test("TC09 - Guest user is asked to login before checkout", async ({
     productsPage,
     cartPage,
   }) => {

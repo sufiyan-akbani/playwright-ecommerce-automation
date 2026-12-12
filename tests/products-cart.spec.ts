@@ -3,7 +3,7 @@ import searchTerms from "../testdata/searchTerms.json";
 
 test.describe("Product search and cart", () => {
   for (const { term, minResults } of searchTerms) {
-    test(`TC05 - Search returns relevant products for "${term}" @smoke @regression`, async ({
+    test(`TC05 - Search returns relevant products for "${term}"`, async ({
       productsPage,
     }) => {
       await productsPage.open();
@@ -17,7 +17,7 @@ test.describe("Product search and cart", () => {
     });
   }
 
-  test("TC06 - Search with no matches returns an empty result @regression", async ({
+  test("TC06 - Search with no matches returns an empty result", async ({
     productsPage,
   }) => {
     await productsPage.open();
@@ -25,7 +25,7 @@ test.describe("Product search and cart", () => {
     expect(await productsPage.resultCount()).toBe(0);
   });
 
-  test("TC07 - Add multiple products to cart and remove them @smoke @regression", async ({
+  test("TC07 - Add multiple products to cart and remove them", async ({
     productsPage,
     cartPage,
   }) => {

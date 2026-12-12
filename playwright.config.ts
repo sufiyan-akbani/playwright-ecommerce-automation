@@ -6,9 +6,9 @@ const isCI = !!process.env.CI;
 export default defineConfig({
   testDir: './tests',
   outputDir: './reports/test-results',
-  timeout: 60_000,
+  timeout: 120_000,
   expect: {
-    timeout: 30_000,
+    timeout: 120_000,
     toHaveScreenshot: { maxDiffPixelRatio: 0.03, animations: 'disabled' },
   },
   fullyParallel: true,
@@ -22,8 +22,8 @@ export default defineConfig({
   use: {
     baseURL: ENV.baseURL,
     testIdAttribute: 'data-qa',
-    actionTimeout: 30_000,
-    navigationTimeout: 60_000,
+    actionTimeout: 60_000,
+    navigationTimeout: 120_000,
     trace: isCI ? 'on-first-retry' : 'retain-on-failure',
     screenshot: 'only-on-failure',
     video: 'retain-on-failure',

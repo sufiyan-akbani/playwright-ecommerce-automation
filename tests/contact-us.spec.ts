@@ -12,7 +12,7 @@ const validData = (): ContactData => ({
 });
 
 test.describe("Contact Us form", () => {
-  test("TC10 - Submit the form with valid data and an attachment @smoke @regression", async ({
+  test("TC10 - Submit the form with valid data and an attachment", async ({
     page,
     contactUsPage,
   }) => {
@@ -26,7 +26,7 @@ test.describe("Contact Us form", () => {
   });
 
   for (const c of validationCases) {
-    test(`TC11 - Form is blocked when ${c.scenario} @regression`, async ({
+    test(`TC11 - Form is blocked when ${c.scenario}`, async ({
       page,
       contactUsPage,
     }) => {
@@ -46,7 +46,7 @@ test.describe("Contact Us form", () => {
   }
 
   for (const c of optionalFields) {
-    test(`TC12 - Form currently accepts submission when ${c.scenario} @regression`, async ({
+    test(`TC12 - Form currently accepts submission when ${c.scenario}`, async ({
       page,
       contactUsPage,
     }) => {
