@@ -9,7 +9,7 @@ const environments: Record<string, { baseURL: string }> = {
 
 const envName = process.env.TEST_ENV ?? 'prod';
 if (!environments[envName]) {
-  throw new Error(`Unknown TEST_ENV "${envName}". Valid: ${Object.keys(environments).join(', ')}`);
+  throw new Error(`Unknown TEST_ENV "${envName}".`);
 }
 
 export const ENV = {
